@@ -10,6 +10,11 @@ const PORT = process.env.PORT || 3000
 
 app.use(express.json())
 
+app.use(cors({
+    origin:process.env.FRONT_ORIGIN,
+    credentials:true
+}))
+
 mongoose
     .connect(process.env.MONGO_URI)
     .then(()=>console.log("MongoDB 연결 성공"))
